@@ -1,0 +1,3 @@
+package com.cogniva.order.adapters;
+import com.cogniva.order.application.ports.OrderRepository; import com.cogniva.order.domain.Order; import java.util.*; import java.util.concurrent.ConcurrentHashMap;
+public class InMemoryOrderRepository implements OrderRepository { private final Map<String,Order> store=new ConcurrentHashMap<>(); public void save(Order order){store.put(order.id(),order);} public Optional<Order> findById(String id){return Optional.ofNullable(store.get(id));} public boolean existsById(String id){return store.containsKey(id);} public void deleteById(String id){store.remove(id);} }
